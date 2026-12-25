@@ -1,0 +1,543 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #F4F1E5;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,.05);
+        }
+
+        .logo {
+            color: #244B35;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .logo span {
+            color: #648B55;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #444;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .nav-menu a:hover {
+            color: #648B55;
+        }
+
+        .btn-login,
+        .btn-register {
+            padding: 12px 24px;
+            border-radius: 7px;
+            transition: .2s;
+        }
+
+        .btn-login {
+            background: #244B35;
+            color: white !important;
+        }
+
+        .btn-login:hover {
+            background: #648B55;
+        }
+
+        .btn-register {
+            background: #648B55;
+            color: white !important;
+        }
+
+        .btn-register:hover {
+            background: #244B35;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 570px;
+            padding: 80px 8%;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-content .tagline {
+            display: inline-block;
+            background: #E1EADB;
+            color: #244B35;
+            padding: 9px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            color: #244B35;
+            font-size: clamp(35px, 5vw, 53px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #648B55;
+        }
+
+        .hero p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 550px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .btn-primary,
+        .btn-outline {
+            display: inline-block;
+            padding: 15px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: #244B35;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #648B55;
+        }
+
+        .btn-outline {
+            border: 1px solid #244B35;
+            color: #244B35;
+        }
+
+        .btn-outline:hover {
+            background: #E1EADB;
+        }
+
+        /* HERO VISUAL - FOTO FAKULTAS */
+        .hero-visual {
+            background: #244B35;
+            border-radius: 25px;
+            min-height: 350px;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-faculty {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            object-fit: cover;
+            display: block;
+            border-radius: 25px;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 14px 18px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.15);
+            color: #244B35;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .floating-card.one {
+            top: 30px;
+            left: 15px;
+        }
+
+        .floating-card.two {
+            bottom: 30px;
+            right: 15px;
+        }
+
+        /* STATISTIK */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 0 8% 65px;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-item .icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .stat-item h3 {
+            color: #244B35;
+            font-size: 17px;
+            margin-bottom: 7px;
+        }
+
+        .stat-item p {
+            color: #888;
+            font-size: 13px;
+        }
+
+        /* SECTION UMUM */
+        .section {
+            padding: 75px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading span {
+            color: #648B55;
+            font-weight: bold;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-heading h2 {
+            color: #244B35;
+            font-size: 30px;
+            margin: 12px 0;
+        }
+
+        .section-heading p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* TENTANG */
+        .about {
+            background: white;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        /* LOGO PROGRAM STUDI */
+        .about-visual {
+            background: #E1EADB;
+            border-radius: 18px;
+            min-height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px;
+        }
+
+        .about-logo {
+            width: 100%;
+            max-width: 280px;
+            max-height: 250px;
+            object-fit: contain;
+        }
+
+        .about-content h2 {
+            color: #244B35;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: #666;
+            line-height: 1.9;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* FITUR */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            transition: .2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,.06);
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            background: #E1EADB;
+            color: #244B35;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: #244B35;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* ALUR */
+        .steps {
+            background: white;
+        }
+
+        .step-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #244B35;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0 auto 18px;
+        }
+
+        .step h3 {
+            color: #244B35;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* CTA */
+        .cta {
+            margin: 70px 8%;
+            padding: 55px 30px;
+            background: #244B35;
+            border-radius: 17px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 29px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #d5e2d5;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .cta a {
+            display: inline-block;
+            background: white;
+            color: #244B35;
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .cta a:hover {
+            background: #E1EADB;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #193726;
+            color: white;
+            padding: 35px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        footer h3 {
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: #c6d3c8;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .footer-copy {
+            font-size: 12px;
+            color: #c6d3c8;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 1000px) {
+            .features,
+            .step-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                gap: 25px;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .navbar {
+                padding: 16px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-menu {
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .nav-menu a:not(.btn-login):not(.btn-register) {
+                display: none;
+            }
+
+            .btn-login,
+            .btn-register {
+                padding: 10px 14px;
+                font-size: 12px;
+            }
+
+            .hero,
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 55px 6%;
+            }
+
+            .hero-visual {
+                min-height: 280px;
+            }
+
+            .hero-faculty {
+                min-height: 280px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                padding-left: 6%;
+                padding-right: 6%;
+            }
+
+            .section {
+                padding: 55px 6%;
+            }
+
+            .about-logo {
+                max-width: 220px;
+            }
+
+            .features,
+            .step-list {
+                grid-template-columns: 1fr;
+            }
+
+            .cta {
+                margin: 45px 6%;
+            }
+
+            footer {
+                padding: 30px 6%;
+            }
+        }
+    

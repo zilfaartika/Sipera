@@ -1,0 +1,330 @@
+/* Penyeragaman visual frontend SIPERA dengan tampilan SIPERA PHP */
+:root{--sipera-bg:#F4F1E5;--sipera-green:#244B35;--sipera-active:#527A55;--sipera-soft:#648B55;--sipera-text:#333;--sipera-muted:#777;--sipera-line:#eee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sipera-bg);color:var(--sipera-text);font-family:Arial,sans-serif}
+body.mhs,body.admin{min-height:100vh}
+.sidebar{width:250px;height:100vh;min-height:100vh;position:fixed;top:0;left:0;z-index:20;padding:25px 18px;background:var(--sipera-green);color:#fff;overflow-y:auto;display:flex;flex-direction:column}
+.sidebar .logo{text-align:center;padding:0 0 22px;margin:0 0 18px;border-bottom:1px solid #ffffff33}
+.sidebar .logo h2{font-size:28px;letter-spacing:2px;margin:0;color:#fff}
+.sidebar .logo p{font-size:11px;margin-top:7px;color:#d5e2d5}
+.sidebar .brand{font-size:27px;font-weight:bold;letter-spacing:2px;margin:0 0 8px;color:#fff}
+.sidebar .brand-desc{font-size:12px;line-height:1.5;color:#d4dfd0;margin:0 0 40px}
+.sidebar .menu-title{font-size:11px;color:#b6c8b8;margin:28px 10px 12px;text-transform:uppercase;letter-spacing:.5px}
+.sidebar .menu{display:block}
+.sidebar .menu a{display:block;padding:12px 14px;margin:0 0 5px;border-radius:8px;color:#e7eee8;text-decoration:none;font-size:14px;line-height:1.4;transition:background .18s ease}
+.sidebar .menu a:hover,.sidebar .menu a.active{background:var(--sipera-active);color:#fff}
+.sidebar .menu a:focus-visible,.sidebar a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sidebar .logout{margin-top:auto;padding-top:20px}
+.sidebar .logout a{display:block;padding:12px;border-radius:7px;background:var(--sipera-bg);color:var(--sipera-green);font-weight:bold;text-align:center}
+.main{margin-left:250px;padding:30px;min-height:100vh}
+.main h1,.main h2,.main h3,.judul{color:var(--sipera-green)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 30px}
+.topbar h2,.topbar h3{margin:0;color:var(--sipera-green)}
+.profile,.profil{padding:12px 18px;border-radius:9px;background:#fff;color:var(--sipera-green);font-size:14px;font-weight:bold}
+.profil{text-align:right;background:transparent;padding:0;color:#222}
+.profil small{display:block;margin-top:5px;color:var(--sipera-muted);font-weight:normal}
+.welcome{padding:28px;border-radius:12px;margin-bottom:25px;background:var(--sipera-soft);color:#fff}
+.welcome h2{margin:0 0 10px;color:#fff;font-size:23px}
+.welcome p{font-size:14px;line-height:1.6;color:#f1f5ee}
+.section-title{margin:0 0 17px;color:var(--sipera-green);font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 25px}
+.card,.table-box,.table-container,.table-wrapper,.panel,.form-container,.content-container{background:#fff;border-radius:11px;padding:22px;box-shadow:0 3px 10px #0000000a}
+.card{border-left:5px solid var(--sipera-soft)}
+.card p{color:var(--sipera-muted);font-size:13px}
+.card h3{color:var(--sipera-green)}
+.table-container,.table-wrapper,.table-box,.panel{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{padding:13px 12px;text-align:left;background:#f4f7f0;color:var(--sipera-green);font-size:12px}
+td{padding:13px 12px;text-align:left;border-bottom:1px solid var(--sipera-line);font-size:13px;vertical-align:top}
+tr:hover td{background:#fafbf8}
+button,.btn,.btn-submit,.tombol{font-family:Arial,sans-serif;cursor:pointer}
+button,.btn,.btn-submit{border:0;border-radius:7px;padding:10px 14px;background:var(--sipera-green);color:#fff;font-size:13px;font-weight:bold}
+button:hover,.btn:hover,.btn-submit:hover{filter:brightness(1.08)}
+input,select,textarea{max-width:100%;font:inherit;font-size:13px;padding:10px;border:1px solid #ddd;border-radius:7px;background:#fff;color:var(--sipera-text)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #91ad83;outline-offset:2px}
+label{color:var(--sipera-text)}
+.empty,.kosong{padding:25px;text-align:center;color:#888}
+.pill,.status{display:inline-block;padding:6px 10px;border-radius:20px;font-size:11px;background:#edf1e8;color:#45613c}
+#pesan{position:fixed;right:20px;bottom:20px;z-index:1000;max-width:min(420px,calc(100vw - 40px));padding:12px 16px;border-radius:8px;background:#244B35;color:#fff;box-shadow:0 4px 18px #0002}
+.lewati{position:absolute;left:-9999px;top:8px;z-index:2000;background:#fff;color:#244B35;padding:10px}
+.lewati:focus{left:8px}
+@media(max-width:900px){.sidebar{position:relative;width:100%;height:auto;min-height:0;padding:20px}.sidebar .brand-desc{margin-bottom:18px}.sidebar .menu-title{margin:14px 10px 10px}.sidebar .logout{margin-top:16px}.main{margin:0;padding:20px}.cards{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
+@media(max-width:600px){.main{padding:16px}.topbar{align-items:flex-start;flex-direction:column;margin-bottom:20px}.cards{grid-template-columns:1fr}.card,.table-box,.table-container,.table-wrapper,.panel,.form-container,.content-container{padding:16px}}
+@media print{.sidebar,.search,.toolbar{display:none!important}.main{margin:0;padding:0}body{background:#fff}th{background:#eee;color:#000}}
+
+/* Logo SIPERA di sidebar administrator */
+.sidebar .logo{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;padding:0 0 22px;margin:0 0 18px;border-bottom:1px solid #ffffff33}
+.sidebar .logo img{width:72px;height:72px;object-fit:contain;flex:0 0 72px}
+.sidebar .logo-text{min-width:0}
+.sidebar .logo h2{font-size:28px;letter-spacing:2px;margin:0;color:#fff;line-height:1.15}
+.sidebar .logo p{font-size:11px;margin:7px 0 0;color:#d5e2d5;white-space:nowrap}
+@media(max-width:520px){.sidebar .logo{gap:8px}.sidebar .logo img{width:56px;height:56px;flex-basis:56px}.sidebar .logo h2{font-size:24px}.sidebar .logo p{font-size:9px}}
+
+/* =========================================
+   PERBAIKAN TAMPILAN ADMIN SIPERA
+========================================= */
+
+body.admin {
+    background: #F4F1E5;
+}
+
+body.admin .main {
+    padding: 30px;
+    max-width: 100%;
+}
+
+/* JUDUL HALAMAN */
+body.admin .judul,
+body.admin .heading {
+    margin-bottom: 25px;
+}
+
+body.admin .judul h2,
+body.admin .heading h2 {
+    color: #244B35;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+body.admin .judul p,
+body.admin .heading p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* DASHBOARD ADMIN */
+body.admin .page-beranda > .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+body.admin .page-beranda > .cards .card {
+    min-height: 145px;
+    padding: 24px;
+    border-left: 5px solid #648B55;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(36,75,53,.07);
+    transition: transform .2s, box-shadow .2s;
+}
+
+body.admin .page-beranda > .cards .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(36,75,53,.12);
+}
+
+body.admin .page-beranda .card .icon {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+body.admin .page-beranda .card h3 {
+    font-size: 29px;
+    color: #244B35;
+    margin-bottom: 5px;
+}
+
+body.admin .page-beranda .card p {
+    color: #777;
+    font-size: 13px;
+}
+
+body.admin .page-beranda .info-stok {
+    padding: 20px 24px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    background: #fff;
+    color: #244B35;
+    box-shadow: 0 4px 15px rgba(36,75,53,.06);
+}
+
+body.admin .page-beranda .table-box {
+    padding: 24px;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(36,75,53,.06);
+}
+
+body.admin .page-beranda .table-box h3 {
+    color: #244B35;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+/* DATA MAHASISWA */
+body.admin .page-mahasiswa > .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+body.admin .page-mahasiswa .card {
+    padding: 23px;
+    border-left: 5px solid #648B55;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(36,75,53,.06);
+}
+
+body.admin .page-mahasiswa .card h3 {
+    color: #244B35;
+    font-size: 29px;
+}
+
+body.admin .page-mahasiswa .table-box {
+    padding: 24px;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(36,75,53,.06);
+}
+
+body.admin .page-mahasiswa .table-box h3 {
+    color: #244B35;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+body.admin .page-mahasiswa .toolbar {
+    margin-bottom: 20px;
+}
+
+body.admin .page-mahasiswa .edit-panel {
+    margin-top: 10px;
+}
+
+/* VERIFIKASI PEMINJAMAN */
+body.admin .page-peminjaman .stats {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+body.admin .page-peminjaman .stat {
+    padding: 21px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(36,75,53,.06);
+}
+
+body.admin .page-peminjaman .stat strong {
+    color: #244B35;
+    font-size: 27px;
+}
+
+body.admin .page-peminjaman .panel {
+    padding: 24px;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(36,75,53,.06);
+}
+
+body.admin .page-peminjaman .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+body.admin .page-peminjaman .card {
+    padding: 22px;
+    border: 1px solid #e8eee6;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(36,75,53,.05);
+}
+
+body.admin .page-peminjaman .card h3 {
+    color: #244B35;
+}
+
+body.admin .page-peminjaman .notice {
+    border-left: 4px solid #648B55;
+    background: #f0f5ed;
+    border-radius: 8px;
+    padding: 15px;
+    line-height: 1.7;
+}
+
+/* TABEL SELURUH HALAMAN ADMIN */
+body.admin .main table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+body.admin .main th {
+    padding: 14px;
+    background: #244B35;
+    color: #fff;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+body.admin .main td {
+    padding: 14px;
+    border-bottom: 1px solid #edf0eb;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+body.admin .main tbody tr:hover td {
+    background: #f7faf5;
+}
+
+/* RESPONSIVE */
+@media(max-width:1100px) {
+    body.admin .page-beranda > .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.admin .page-peminjaman .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:750px) {
+    body.admin .main {
+        padding: 18px;
+    }
+
+    body.admin .page-mahasiswa > .cards,
+    body.admin .page-peminjaman .cards {
+        grid-template-columns: 1fr;
+    }
+
+    body.admin .page-peminjaman .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:500px) {
+    body.admin .page-beranda > .cards,
+    body.admin .page-mahasiswa > .cards,
+    body.admin .page-peminjaman .stats {
+        grid-template-columns: 1fr;
+    }
+}
+/* Posisi profil Admin di kanan atas */
+body.admin .topbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    text-align: right;
+    margin-bottom: 25px;
+}
+
+body.admin .topbar .profil {
+    margin-left: auto;
+    text-align: right;
+}
+
+body.admin .topbar .profil strong {
+    display: block;
+    text-align: right;
+}
+
+body.admin .topbar .profil small {
+    display: block;
+    text-align: right;
+}

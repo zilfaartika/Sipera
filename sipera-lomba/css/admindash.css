@@ -1,0 +1,352 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #F4F1E5;
+    color: #333;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #244B35;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 25px 18px;
+    color: white;
+    overflow-y: auto;
+}
+
+.logo {
+    text-align: center;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.logo h2 {
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+.logo p {
+    font-size: 11px;
+    margin-top: 7px;
+    color: #d5e2d5;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #b6c8b8;
+    margin: 28px 10px 12px;
+    text-transform: uppercase;
+}
+
+.menu a {
+    display: block;
+    padding: 13px 14px;
+    color: #e7eee8;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #527A55;
+    color: white;
+}
+
+.menu a span {
+    margin-right: 8px;
+}
+
+/* ================= MAIN CONTENT ================= */
+
+.main {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+/* HEADER */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h3 {
+    color: #333;
+    font-size: 18px;
+}
+
+.profil {
+    text-align: right;
+}
+
+.profil strong {
+    color: #222;
+    font-size: 15px;
+}
+
+.profil small {
+    display: block;
+    color: #777;
+    margin-top: 5px;
+}
+
+/* JUDUL */
+
+.judul {
+    margin-bottom: 25px;
+}
+
+.judul h2 {
+    color: #244B35;
+    margin-bottom: 8px;
+    font-size: 25px;
+}
+
+.judul p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ================= STATISTIK ================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.card .icon {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 27px;
+    color: #244B35;
+    margin-bottom: 5px;
+}
+
+.card p {
+    color: #777;
+    font-size: 13px;
+}
+
+/* ================= INFORMASI STOK ================= */
+
+.info-stok {
+    background: white;
+    padding: 20px 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+    color: #244B35;
+    font-size: 14px;
+}
+
+.info-stok strong {
+    color: #244B35;
+}
+
+/* ================= TABEL ================= */
+
+.table-box {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+    overflow-x: auto;
+}
+
+.table-box h3 {
+    color: #244B35;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th {
+    background: #244B35;
+    color: white;
+    padding: 14px;
+    text-align: left;
+    font-size: 13px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+tr:hover td {
+    background: #fafbf8;
+}
+
+/* STATUS */
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    background: #F8EBD9;
+    color: #956522;
+}
+
+.status.dipinjam {
+    background: #E1EDF0;
+    color: #386A79;
+}
+
+.status.dikembalikan {
+    background: #E5F2E5;
+    color: #367343;
+}
+
+.status.disetujui {
+    background: #E8EFE4;
+    color: #456A3B;
+}
+
+.status.menunggu {
+    background: #F8EBD9;
+    color: #956522;
+}
+
+.status.ditolak {
+    background: #F8E5E5;
+    color: #A33A3A;
+}
+
+.kosong {
+    text-align: center;
+    color: #888;
+    padding: 30px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width: 1100px) {
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 900px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+}
+
+@media(max-width: 500px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .judul h2 {
+        font-size: 21px;
+    }
+
+    .profil {
+        text-align: left;
+    }
+
+}
+
+
+
+/* Penyempurnaan identitas sidebar administrator SIPERA */
+.sidebar .logo{
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:12px;
+    text-align:left;
+    padding:12px 4px 22px;
+    margin-bottom:20px;
+    border-bottom:1px solid rgba(255,255,255,.22);
+}
+.sidebar .logo img{
+    display:block;
+    flex:0 0 68px;
+    width:68px;
+    height:68px;
+    padding:7px;
+    object-fit:contain;
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+.sidebar .logo .logo-text{
+    min-width:0;
+    flex:1;
+}
+.sidebar .logo .logo-text h2{
+    margin:0;
+    font-size:27px;
+    line-height:1.12;
+    letter-spacing:1.5px;
+    white-space:nowrap;
+}
+.sidebar .logo .logo-text p{
+    margin:6px 0 0;
+    color:#d5e2d5;
+    font-size:10px;
+    line-height:1.35;
+    white-space:nowrap;
+}
+@media(max-width:900px){
+    .sidebar .logo{justify-content:flex-start;max-width:320px;margin-left:auto;margin-right:auto}
+}

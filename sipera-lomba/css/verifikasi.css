@@ -1,0 +1,43 @@
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#F4F1E5;color:#333}
+.sidebar{width:250px;height:100vh;background:#244B35;position:fixed;inset:0 auto 0 0;padding:25px 18px;color:#fff;overflow-y:auto}
+.logo{text-align:center;padding-bottom:28px;border-bottom:1px solid #ffffff33}
+.logo h2{font-size:27px;letter-spacing:2px}.logo p{font-size:11px;color:#d5e2d5;margin-top:7px}
+.menu-title{font-size:11px;color:#b6c8b8;margin:27px 10px 12px}
+.menu a{display:block;padding:12px 14px;color:#e7eee8;text-decoration:none;border-radius:8px;margin-bottom:5px;font-size:14px}
+.menu a:hover,.menu a.active{background:#527A55;color:#fff}
+.main{margin-left:250px;padding:30px;min-height:100vh}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+.topbar h3{font-size:18px}.profil{text-align:right}.profil small{display:block;color:#777;margin-top:5px}
+.heading{margin-bottom:22px}.heading h2{color:#244B35;margin-bottom:7px}.heading p{color:#777;font-size:14px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:12px;margin-bottom:22px}
+.stat,.panel{background:#fff;border-radius:12px;padding:18px;box-shadow:0 3px 12px #00000008}
+.stat small{color:#777;font-size:12px}.stat strong{display:block;color:#244B35;font-size:25px;margin-top:8px}
+.alert{padding:13px 15px;border-radius:8px;margin-bottom:18px;font-size:14px}
+.success{background:#e5f2e3;color:#244B35}.danger{background:#fde8e7;color:#a52a2a}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+select,input,textarea{font:inherit;border:1px solid #ddd;border-radius:7px;padding:10px;background:#fff}
+.btn{border:0;border-radius:7px;padding:10px 14px;cursor:pointer;font-weight:bold;text-decoration:none;display:inline-block;font-size:13px}
+.btn-primary{background:#244B35;color:white}.btn-approve{background:#e5f2e3;color:#245b31}.btn-reject{background:#fde8e7;color:#a52a2a}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 3px 12px #00000008;min-width:0}
+.card-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:14px}
+.card h3{color:#244B35;font-size:16px;margin-bottom:5px}.muted{font-size:12px;color:#777;line-height:1.6}
+.pill{display:inline-block;padding:6px 9px;border-radius:20px;font-size:11px;background:#f1f1e9;color:#555;white-space:nowrap}
+.pill.wait{background:#fff3d8;color:#8a6415}.pill.ok{background:#e5f2e3;color:#245b31}.pill.no{background:#fde8e7;color:#a52a2a}
+.data{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.data div{background:#f8f8f3;border-radius:7px;padding:10px;min-width:0}.data small{display:block;color:#888;font-size:11px;margin-bottom:5px}.data strong{font-size:13px;overflow-wrap:anywhere}
+.bio{padding:10px;border-radius:7px;background:#f1f5ef;color:#3f6040;font-size:12px;line-height:1.5;margin:12px 0}
+.bio.missing{background:#fff4e6;color:#8a6415}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions form{flex:1;min-width:150px}.actions button{width:100%}
+.inline-confirm{margin-top:12px;padding:13px;background:#f1f5ef;border:1px solid #d7e5d4;border-radius:8px}
+.inline-confirm p{font-size:13px;line-height:1.5;color:#34533a}
+.inline-confirm[hidden],.decision-actions[hidden]{display:none}
+textarea{width:100%;margin-top:10px;min-height:58px;resize:vertical;font-size:12px}
+.empty{text-align:center;color:#777;padding:35px 15px}
+.notice{font-size:12px;line-height:1.6;color:#52634f;background:#f0f5ed;border-left:4px solid #527A55;padding:13px;border-radius:6px;margin-bottom:18px}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:1fr}}
+@media(max-width:850px){.sidebar{position:relative;width:100%;height:auto}.main{margin-left:0;padding:18px}.topbar{align-items:flex-start;flex-direction:column}.profil{text-align:left}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.data{grid-template-columns:1fr}.card-head{flex-direction:column}}

@@ -1,0 +1,101 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#F4F1E5;color:#333}.main{padding:30px}h2{color:#244B35;margin-bottom:20px}
+.box{background:#fff;border-radius:11px;padding:20px;margin-bottom:18px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}th,td{padding:12px;text-align:left;border-bottom:1px solid #eee;font-size:13px}
+th{background:#f4f7f0;color:#244B35}input{padding:10px;border:1px solid #ddd;border-radius:7px}
+button,.tombol{background:#244B35;color:#fff;border:0;border-radius:7px;padding:10px 14px;text-decoration:none;display:inline-block;font-size:13px}
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 250px;
+    height: 100vh;
+    min-height: 100vh;
+    padding: 28px 20px;
+    overflow-y: auto;
+    background: #244B35;
+    color: white;
+}
+
+.brand {
+    margin-bottom: 8px;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.brand-desc {
+    margin-bottom: 40px;
+    color: #d4dfd0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.menu-title {
+    margin-bottom: 15px;
+    color: #b9cbbd;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.menu a {
+    display: block;
+    margin-bottom: 8px;
+    padding: 13px 14px;
+    border-radius: 7px;
+    color: #e7eee7;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #648B55;
+    color: white;
+}
+
+.menu a:focus-visible,
+.logout a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+}
+
+.logout {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.logout a {
+    display: block;
+    padding: 12px;
+    border-radius: 7px;
+    background: #F4F1E5;
+    color: #244B35;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+}
+
+.main {
+    margin-left: 250px;
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+    }
+
+    .logout {
+        margin-top: 20px;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+}
